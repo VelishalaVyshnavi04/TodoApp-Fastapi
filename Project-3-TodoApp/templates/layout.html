@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static',path='css/base.css')}}"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static',path='css/bootstrap.css')}}"
+    />
+    <meta charset="UTF-8" />
+    <title>TodoApp</title>
+  </head>
+  <body>
+    {% include 'navbar.html' %}
+    {% block content %} {% endblock %}
+    <script src="{{ url_for('static',path='js/jquery-slim.js')}}"></script>
+    <script src="{{ url_for('static',path='js/popper.js')}}"></script>
+    <script src="{{ url_for('static',path='js/bootstrap.js')}}"></script>
+    <script src="{{ url_for('static',path='js/base.js')}}?v=2" defer></script>  <!--we added v=2 after base.js because i made changes in base.js but still i didnt reflect since it is using cache so added this to use version of file-->
+    <!--here defer means  we are saying browser that whatever may happen on frontend or somewhere we want to load this js file in the last-->
+  </body>
+</html>
